@@ -1,5 +1,10 @@
 # BNPL Fraud Triage Engine
 
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![pytest](https://img.shields.io/badge/pytest-14%2F14%20passing-2EA043?logo=pytest&logoColor=white)](tests/)
+[![Deterministic](https://img.shields.io/badge/Deterministic-SEED%3D42-6E5494)](src/bnpl_triage/config.py)
+[![Portfolio](https://img.shields.io/badge/Portfolio-BNPL%20Shopper%20Risk-0A66C2)](#bnpl-fraud--shopper-risk-portfolio-suite)
+
 A deterministic, cost-sensitive, and capacity-constrained **Buy Now, Pay Later (BNPL) Pay-in-4 Fraud Triage Engine** designed for **Shopper Risk Operations**. The system unifies strictly leakage-free point-in-time feature engineering, post-hoc probability calibration, joint 3-zone economic threshold optimization (`Auto-Approve` / `Manual Review` / `Auto-Block`), and discrete-event analyst queue SLA simulation under normal and 2.5x promotional surge loads.
 
 ---
@@ -86,7 +91,11 @@ Base models are fit strictly on **Train (Days 1–50)**. Platt (sigmoid on log-o
 
 ![Calibration Reliability](reports/figures/calibration_reliability.png)
 
+*Figure 1: Out-of-time Test (Days 71–90) 10-bin reliability curves comparing Uncalibrated, Platt (Sigmoid), and Isotonic calibration for `HistGradientBoosting` (left), alongside calibrated risk-score separation for legitimate vs. confirmed fraud orders on a log scale (right).*
+
 ![Precision-Recall Curves Comparison](reports/figures/pr_curves_comparison.png)
+
+*Figure 2: Out-of-time Test Precision–Recall curves comparing calibrated L2 Logistic Regression (`PR-AUC = 0.6266`) and calibrated `HistGradientBoosting` (`PR-AUC = 0.5882`), with Validation-selected `Auto-Block` (`p >= 0.477`) and `Review+Block` (`p >= 0.068`) operating points overlaid.*
 
 ---
 
@@ -108,6 +117,8 @@ Using `hgb_platt` probabilities, the joint optimizer selects **`t_low = 0.0682`*
 
 ![Triage Cost Frontier](reports/figures/triage_cost_frontier.png)
 
+*Figure 3: Out-of-time economic loss per 1,000 transactions and expected fraud catch rate across manual-review capacity caps up to 10% (left), and total Test economic loss comparison showing 66.0% loss reduction vs. Approve-All and 17.5% vs. Optimal Single Threshold (right).*
+
 ---
 
 ## Analyst Queue SLA Simulation (FIFO vs. Risk-Priority)
@@ -124,6 +135,8 @@ The `210` Test manual-review cases (`2.99%` of Test volume) are projected by exa
 **Operational Takeaway**: Under normal traffic (`42.69%` utilization), both policies comfortably meet the 15-minute checkout SLA. Under a `2.5x` promo surge (`92.4%` utilization), `FIFO` collapses—`88.00%` of orders breach the SLA and only `7.45%` of high-risk fraud is caught before SLA expiry. Switching to **`Risk-Priority`** routing keeps **`96.36%`** of high-risk fraud reviewed within 15 minutes (`79.02%` caught before SLA expiry, **+71.57 pp** over FIFO) and cuts total SLA breaches from `88.00%` to `48.00%`, deliberately shifting tail latency (`P95 = 483.89 min`) onto low-risk borderline reviews where auto-approval fallback rules can safely absorb overflow.
 
 ![Queue SLA Simulation](reports/figures/queue_sla_simulation.png)
+
+*Figure 4: Discrete-event 2-analyst queue simulation under Normal Day (1.0x) vs. Promo Surge (2.5x) traffic: FIFO vs. Risk-Priority mean and P95 wait times against the 15-minute checkout SLA (left), and high-risk fraud caught within 15 minutes vs. overall SLA breach rate (right).*
 
 ---
 
@@ -162,10 +175,34 @@ bnpl-fraud-triage-engine/
 
 ## Quickstart
 
-```powershell
-# 1. Run the deterministic end-to-end pipeline (~6 seconds)
+```bash
+# 1. Clone the repository and install with dev dependencies
+git clone https://github.com/trickstertrick/bnpl-fraud-triage-engine.git
+cd bnpl-fraud-triage-engine
+pip install -e ".[dev]"
+
+# 2. Run the deterministic end-to-end pipeline (~6 seconds)
 python run_pipeline.py
 
-# 2. Run the full pytest verification suite (determinism, zero-leakage, calibration, triage, SLA)
+# 3. Run the full pytest verification suite (determinism, zero-leakage, calibration, triage, SLA)
 pytest -v
 ```
+
+---
+
+## BNPL Fraud & Shopper Risk Portfolio Suite
+
+This repository is part of a 3-project **BNPL Fraud & Shopper Risk** portfolio suite covering checkout triage, account-takeover graph intelligence, and policy rule backtesting:
+
+| Repository | Focus Area |
+| --- | --- |
+| **[`bnpl-fraud-triage-engine`](https://github.com/trickstertrick/bnpl-fraud-triage-engine)** *(this repo)* | Calibrated 3-Zone Triage & SLA Queue Simulation |
+| **[`bnpl-ato-graph-detector`](https://github.com/trickstertrick/bnpl-ato-graph-detector)** | Account-Takeover & Multi-Entity Fraud Ring Graph Detection |
+| **[`shopper-risk-rule-backtester`](https://github.com/trickstertrick/shopper-risk-rule-backtester)** | Shopper Risk Policy & Decision Rule Backtesting Framework |
+
+---
+
+## Author
+
+**Yusuf Ercan** — B.S. Statistics, Yıldız Technical University  
+GitHub: [https://github.com/trickstertrick](https://github.com/trickstertrick)
