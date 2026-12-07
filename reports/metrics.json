@@ -1,0 +1,465 @@
+{
+  "config": {
+    "seed": 42,
+    "splits": {
+      "start_date": "2026-01-01",
+      "train_end_day": 50,
+      "val_end_day": 70,
+      "test_end_day": 90
+    },
+    "costs": {
+      "missed_fraud_amount_factor": 0.75,
+      "dispute_fee_usd": 20.0,
+      "false_decline_margin_rate": 0.055,
+      "false_decline_insult_usd": 18.0,
+      "manual_review_cost_usd": 4.5,
+      "analyst_catch_rate": 0.82,
+      "analyst_false_block_rate": 0.05
+    },
+    "triage": {
+      "max_review_rate": 0.04,
+      "grid_size": 90,
+      "naive_threshold": 0.5
+    },
+    "sla": {
+      "max_review_rate": 0.04,
+      "checkout_sla_minutes": 15.0,
+      "promo_surge_multiplier": 2.5,
+      "n_analysts": 2,
+      "mean_handle_minutes": 6.0,
+      "handle_std_minutes": 2.0,
+      "high_risk_quantile": 0.7,
+      "seed": 42
+    }
+  },
+  "dataset": {
+    "n_transactions": 30000,
+    "n_fraud": 573,
+    "overall_fraud_rate": 0.0191,
+    "total_gmv_usd": 5281178.369999999,
+    "mean_order_amount_usd": 176.03927899999996,
+    "splits": {
+      "train": {
+        "n_transactions": 16482,
+        "n_fraud": 303,
+        "fraud_rate": 0.018383691299599565,
+        "total_gmv_usd": 2906933.08,
+        "mean_order_amount_usd": 176.37016624196093,
+        "start_ts": "2026-01-01 00:01:36",
+        "end_ts": "2026-02-19 23:57:32"
+      },
+      "val": {
+        "n_transactions": 6486,
+        "n_fraud": 114,
+        "fraud_rate": 0.01757631822386679,
+        "total_gmv_usd": 1117227.3599999999,
+        "mean_order_amount_usd": 172.25213691026826,
+        "start_ts": "2026-02-20 00:13:34",
+        "end_ts": "2026-03-11 23:55:56"
+      },
+      "test": {
+        "n_transactions": 7032,
+        "n_fraud": 156,
+        "fraud_rate": 0.02218430034129693,
+        "total_gmv_usd": 1257017.9300000002,
+        "mean_order_amount_usd": 178.75681598407283,
+        "start_ts": "2026-03-12 00:23:31",
+        "end_ts": "2026-03-31 23:58:30"
+      }
+    }
+  },
+  "modeling": {
+    "selected_variant": "hgb_platt",
+    "selection_criterion": "lowest_validation_oof_brier_score",
+    "validation": {
+      "logreg_uncalibrated": {
+        "pr_auc": 0.5300249421858837,
+        "roc_auc": 0.8808713560423342,
+        "brier_score": 0.010900321852958278,
+        "ece_10bin": 0.0028112677820834354
+      },
+      "logreg_platt": {
+        "pr_auc": 0.5238889222085793,
+        "roc_auc": 0.8788807391989075,
+        "brier_score": 0.010990071672010056,
+        "ece_10bin": 0.0022249345718312746
+      },
+      "logreg_isotonic": {
+        "pr_auc": 0.49379386810705383,
+        "roc_auc": 0.8727547053446547,
+        "brier_score": 0.011062486989289402,
+        "ece_10bin": 0.002240059307772921
+      },
+      "hgb_uncalibrated": {
+        "pr_auc": 0.5478324497111049,
+        "roc_auc": 0.8784780729287122,
+        "brier_score": 0.010683934581479811,
+        "ece_10bin": 0.0023752438383803217
+      },
+      "hgb_platt": {
+        "pr_auc": 0.5434412749909484,
+        "roc_auc": 0.8747343090935122,
+        "brier_score": 0.010656072871682569,
+        "ece_10bin": 0.0031978096983741717
+      },
+      "hgb_isotonic": {
+        "pr_auc": 0.5086016641285469,
+        "roc_auc": 0.8634328091100318,
+        "brier_score": 0.010676679847294814,
+        "ece_10bin": 0.00266943269471283
+      }
+    },
+    "test": {
+      "logreg_uncalibrated": {
+        "pr_auc": 0.6265944497657768,
+        "roc_auc": 0.9167319252397786,
+        "brier_score": 0.01201850619791421,
+        "ece_10bin": 0.0043932042550348036
+      },
+      "logreg_platt": {
+        "pr_auc": 0.6265944497657768,
+        "roc_auc": 0.9167319252397786,
+        "brier_score": 0.012824024488414664,
+        "ece_10bin": 0.0047803695960378385
+      },
+      "logreg_isotonic": {
+        "pr_auc": 0.5965462494196321,
+        "roc_auc": 0.9133543279485689,
+        "brier_score": 0.011982655767767544,
+        "ece_10bin": 0.003573736444319455
+      },
+      "hgb_uncalibrated": {
+        "pr_auc": 0.5882064475505815,
+        "roc_auc": 0.9165398785817634,
+        "brier_score": 0.013993724805011832,
+        "ece_10bin": 0.006258186967843896
+      },
+      "hgb_platt": {
+        "pr_auc": 0.5882064475505815,
+        "roc_auc": 0.9165398785817634,
+        "brier_score": 0.013695559924011709,
+        "ece_10bin": 0.005756562958127915
+      },
+      "hgb_isotonic": {
+        "pr_auc": 0.5565763293456382,
+        "roc_auc": 0.9135431116779286,
+        "brier_score": 0.013549929562331652,
+        "ece_10bin": 0.005311708942562187
+      }
+    }
+  },
+  "triage": {
+    "thresholds": {
+      "t_low": 0.06818181818181818,
+      "t_high": 0.4772727272727273,
+      "optimal_single_t": 0.13636363636363635,
+      "max_review_rate": 0.04
+    },
+    "validation_3zone": {
+      "t_low": 0.06818181818181818,
+      "t_high": 0.4772727272727273,
+      "total_cost_usd": 10867.667842500003,
+      "cost_per_1k_tx_usd": 1675.557792553192,
+      "approve_rate": 0.9687018193031144,
+      "review_rate": 0.02127659574468085,
+      "block_rate": 0.010021584952204749,
+      "n_approved": 6283,
+      "n_reviewed": 138,
+      "n_blocked": 65,
+      "expected_fraud_catch_rate": 0.6287719298245614,
+      "expected_false_decline_rate": 0.0029347143753923415,
+      "fraud_gmv_prevented_usd": 20539.4612,
+      "fraud_gmv_prevented_rate": 0.6372945361574849
+    },
+    "test_policies": {
+      "approve_all": {
+        "t_low": 1.0,
+        "t_high": 1.0,
+        "total_cost_usd": 36858.0675,
+        "cost_per_1k_tx_usd": 5241.477175767917,
+        "approve_rate": 1.0,
+        "review_rate": 0.0,
+        "block_rate": 0.0,
+        "n_approved": 7032,
+        "n_reviewed": 0,
+        "n_blocked": 0,
+        "expected_fraud_catch_rate": 0.0,
+        "expected_false_decline_rate": 0.0,
+        "fraud_gmv_prevented_usd": 0.0,
+        "fraud_gmv_prevented_rate": 0.0
+      },
+      "naive_single_050": {
+        "t_low": 0.5,
+        "t_high": 0.5,
+        "total_cost_usd": 27218.89555,
+        "cost_per_1k_tx_usd": 3870.7189348691695,
+        "approve_rate": 0.9927474402730375,
+        "review_rate": 0.0,
+        "block_rate": 0.007252559726962458,
+        "n_approved": 6981,
+        "n_reviewed": 0,
+        "n_blocked": 51,
+        "expected_fraud_catch_rate": 0.2564102564102564,
+        "expected_false_decline_rate": 0.0015997673065735892,
+        "fraud_gmv_prevented_usd": 12268.61,
+        "fraud_gmv_prevented_rate": 0.27273220376359736
+      },
+      "optimal_single": {
+        "t_low": 0.13636363636363635,
+        "t_high": 0.13636363636363635,
+        "total_cost_usd": 15193.1233,
+        "cost_per_1k_tx_usd": 2160.5692974971557,
+        "approve_rate": 0.9795221843003413,
+        "review_rate": 0.0,
+        "block_rate": 0.020477815699658702,
+        "n_approved": 6888,
+        "n_reviewed": 0,
+        "n_blocked": 144,
+        "expected_fraud_catch_rate": 0.5961538461538461,
+        "expected_false_decline_rate": 0.007417102966841187,
+        "fraud_gmv_prevented_usd": 28614.289999999997,
+        "fraud_gmv_prevented_rate": 0.6360980070953975
+      },
+      "triage_3zone": {
+        "t_low": 0.06818181818181818,
+        "t_high": 0.4772727272727273,
+        "total_cost_usd": 12530.973945000002,
+        "cost_per_1k_tx_usd": 1781.9928818259386,
+        "approve_rate": 0.962457337883959,
+        "review_rate": 0.029863481228668942,
+        "block_rate": 0.007679180887372013,
+        "n_approved": 6768,
+        "n_reviewed": 210,
+        "n_blocked": 54,
+        "expected_fraud_catch_rate": 0.6435897435897436,
+        "expected_false_decline_rate": 0.002617801047120419,
+        "fraud_gmv_prevented_usd": 31806.761599999998,
+        "fraud_gmv_prevented_rate": 0.7070669118792889
+      }
+    },
+    "test_savings": {
+      "vs_approve_all_usd": 24327.093554999996,
+      "vs_approve_all_pct": 0.6600208639533257,
+      "vs_naive_single_050_usd": 14687.921605,
+      "vs_naive_single_050_pct": 0.5396222480085162,
+      "vs_optimal_single_usd": 2662.1493549999977,
+      "vs_optimal_single_pct": 0.17522067730471177
+    },
+    "cost_frontier": [
+      {
+        "capacity_cap": 0.0,
+        "t_low": 0.13636363636363635,
+        "t_high": 0.13636363636363635,
+        "val_review_rate": 0.0,
+        "val_total_cost_usd": 11879.5597,
+        "test_review_rate": 0.0,
+        "test_total_cost_usd": 15193.1233,
+        "test_cost_per_1k_tx_usd": 2160.5692974971557,
+        "test_fraud_catch_rate": 0.5961538461538461,
+        "test_false_decline_rate": 0.007417102966841187
+      },
+      {
+        "capacity_cap": 0.005,
+        "t_low": 0.13636363636363635,
+        "t_high": 0.25,
+        "val_review_rate": 0.004625346901017576,
+        "val_total_cost_usd": 11603.863785,
+        "test_review_rate": 0.00739476678043231,
+        "test_total_cost_usd": 15189.57894,
+        "test_cost_per_1k_tx_usd": 2160.0652645051196,
+        "test_fraud_catch_rate": 0.5742307692307692,
+        "test_false_decline_rate": 0.002857766143106457
+      },
+      {
+        "capacity_cap": 0.01,
+        "t_low": 0.09552217770589913,
+        "t_high": 0.20454545454545456,
+        "val_review_rate": 0.00971322849213691,
+        "val_total_cost_usd": 11306.4833525,
+        "test_review_rate": 0.012372013651877133,
+        "test_total_cost_usd": 12297.0207525,
+        "test_cost_per_1k_tx_usd": 1748.7230876706485,
+        "test_fraud_catch_rate": 0.6389743589743591,
+        "test_false_decline_rate": 0.004239383362420012
+      },
+      {
+        "capacity_cap": 0.015,
+        "t_low": 0.09552217770589913,
+        "t_high": 0.4772727272727273,
+        "val_review_rate": 0.01372186247301881,
+        "val_total_cost_usd": 11108.120630000001,
+        "test_review_rate": 0.019766780432309443,
+        "test_total_cost_usd": 13865.26424,
+        "test_cost_per_1k_tx_usd": 1971.7383731513082,
+        "test_fraud_catch_rate": 0.5962820512820513,
+        "test_false_decline_rate": 0.00216695753344968
+      },
+      {
+        "capacity_cap": 0.02,
+        "t_low": 0.06818181818181818,
+        "t_high": 0.25,
+        "val_review_rate": 0.018501387604070305,
+        "val_total_cost_usd": 10938.305830000001,
+        "test_review_rate": 0.024459613196814563,
+        "test_total_cost_usd": 11062.615847500001,
+        "test_cost_per_1k_tx_usd": 1573.182003341866,
+        "test_fraud_catch_rate": 0.6793589743589743,
+        "test_false_decline_rate": 0.0035849331006399068
+      },
+      {
+        "capacity_cap": 0.025,
+        "t_low": 0.06818181818181818,
+        "t_high": 0.4772727272727273,
+        "val_review_rate": 0.02127659574468085,
+        "val_total_cost_usd": 10867.667842500003,
+        "test_review_rate": 0.029863481228668942,
+        "test_total_cost_usd": 12530.973945000002,
+        "test_cost_per_1k_tx_usd": 1781.9928818259386,
+        "test_fraud_catch_rate": 0.6435897435897436,
+        "test_false_decline_rate": 0.002617801047120419
+      },
+      {
+        "capacity_cap": 0.03,
+        "t_low": 0.06818181818181818,
+        "t_high": 0.4772727272727273,
+        "val_review_rate": 0.02127659574468085,
+        "val_total_cost_usd": 10867.667842500003,
+        "test_review_rate": 0.029863481228668942,
+        "test_total_cost_usd": 12530.973945000002,
+        "test_cost_per_1k_tx_usd": 1781.9928818259386,
+        "test_fraud_catch_rate": 0.6435897435897436,
+        "test_false_decline_rate": 0.002617801047120419
+      },
+      {
+        "capacity_cap": 0.035,
+        "t_low": 0.06818181818181818,
+        "t_high": 0.4772727272727273,
+        "val_review_rate": 0.02127659574468085,
+        "val_total_cost_usd": 10867.667842500003,
+        "test_review_rate": 0.029863481228668942,
+        "test_total_cost_usd": 12530.973945000002,
+        "test_cost_per_1k_tx_usd": 1781.9928818259386,
+        "test_fraud_catch_rate": 0.6435897435897436,
+        "test_false_decline_rate": 0.002617801047120419
+      },
+      {
+        "capacity_cap": 0.04,
+        "t_low": 0.06818181818181818,
+        "t_high": 0.4772727272727273,
+        "val_review_rate": 0.02127659574468085,
+        "val_total_cost_usd": 10867.667842500003,
+        "test_review_rate": 0.029863481228668942,
+        "test_total_cost_usd": 12530.973945000002,
+        "test_cost_per_1k_tx_usd": 1781.9928818259386,
+        "test_fraud_catch_rate": 0.6435897435897436,
+        "test_false_decline_rate": 0.002617801047120419
+      },
+      {
+        "capacity_cap": 0.05,
+        "t_low": 0.06818181818181818,
+        "t_high": 0.4772727272727273,
+        "val_review_rate": 0.02127659574468085,
+        "val_total_cost_usd": 10867.667842500003,
+        "test_review_rate": 0.029863481228668942,
+        "test_total_cost_usd": 12530.973945000002,
+        "test_cost_per_1k_tx_usd": 1781.9928818259386,
+        "test_fraud_catch_rate": 0.6435897435897436,
+        "test_false_decline_rate": 0.002617801047120419
+      },
+      {
+        "capacity_cap": 0.06,
+        "t_low": 0.06818181818181818,
+        "t_high": 0.4772727272727273,
+        "val_review_rate": 0.02127659574468085,
+        "val_total_cost_usd": 10867.667842500003,
+        "test_review_rate": 0.029863481228668942,
+        "test_total_cost_usd": 12530.973945000002,
+        "test_cost_per_1k_tx_usd": 1781.9928818259386,
+        "test_fraud_catch_rate": 0.6435897435897436,
+        "test_false_decline_rate": 0.002617801047120419
+      },
+      {
+        "capacity_cap": 0.08,
+        "t_low": 0.06818181818181818,
+        "t_high": 0.4772727272727273,
+        "val_review_rate": 0.02127659574468085,
+        "val_total_cost_usd": 10867.667842500003,
+        "test_review_rate": 0.029863481228668942,
+        "test_total_cost_usd": 12530.973945000002,
+        "test_cost_per_1k_tx_usd": 1781.9928818259386,
+        "test_fraud_catch_rate": 0.6435897435897436,
+        "test_false_decline_rate": 0.002617801047120419
+      },
+      {
+        "capacity_cap": 0.1,
+        "t_low": 0.06818181818181818,
+        "t_high": 0.4772727272727273,
+        "val_review_rate": 0.02127659574468085,
+        "val_total_cost_usd": 10867.667842500003,
+        "test_review_rate": 0.029863481228668942,
+        "test_total_cost_usd": 12530.973945000002,
+        "test_cost_per_1k_tx_usd": 1781.9928818259386,
+        "test_fraud_catch_rate": 0.6435897435897436,
+        "test_false_decline_rate": 0.002617801047120419
+      }
+    ]
+  },
+  "queue_simulation": {
+    "normal_day": {
+      "fifo": {
+        "policy": "fifo",
+        "n_jobs": 210,
+        "mean_wait_min": 1.483272024434081,
+        "p95_wait_min": 8.606449801104576,
+        "mean_turnaround_min": 7.338578977438374,
+        "p95_turnaround_min": 14.968750460648243,
+        "sla_breach_rate": 0.047619047619047616,
+        "analyst_utilization": 0.4269494653232299,
+        "n_high_risk_fraud": 41,
+        "high_risk_fraud_reviewed_before_sla_rate": 0.975609756097561,
+        "high_risk_fraud_caught_before_sla_rate": 0.7999999999999999
+      },
+      "risk_priority": {
+        "policy": "risk_priority",
+        "n_jobs": 210,
+        "mean_wait_min": 1.4701920382001639,
+        "p95_wait_min": 5.995742583354347,
+        "mean_turnaround_min": 7.325498991204458,
+        "p95_turnaround_min": 14.840756802036589,
+        "sla_breach_rate": 0.05238095238095238,
+        "analyst_utilization": 0.4269494653232299,
+        "n_high_risk_fraud": 41,
+        "high_risk_fraud_reviewed_before_sla_rate": 1.0,
+        "high_risk_fraud_caught_before_sla_rate": 0.82
+      }
+    },
+    "promo_surge": {
+      "fifo": {
+        "policy": "fifo",
+        "n_jobs": 525,
+        "mean_wait_min": 86.13578152166862,
+        "p95_wait_min": 236.22665839150557,
+        "mean_turnaround_min": 92.0752338683494,
+        "p95_turnaround_min": 241.82866540112914,
+        "sla_breach_rate": 0.88,
+        "analyst_utilization": 0.9242954636018252,
+        "n_high_risk_fraud": 110,
+        "high_risk_fraud_reviewed_before_sla_rate": 0.09090909090909091,
+        "high_risk_fraud_caught_before_sla_rate": 0.07454545454545454
+      },
+      "risk_priority": {
+        "policy": "risk_priority",
+        "n_jobs": 525,
+        "mean_wait_min": 86.99875890181829,
+        "p95_wait_min": 483.8939020335848,
+        "mean_turnaround_min": 92.93821124849909,
+        "p95_turnaround_min": 487.96815095346983,
+        "sla_breach_rate": 0.48,
+        "analyst_utilization": 0.9239178904662754,
+        "n_high_risk_fraud": 110,
+        "high_risk_fraud_reviewed_before_sla_rate": 0.9636363636363636,
+        "high_risk_fraud_caught_before_sla_rate": 0.7901818181818181
+      }
+    }
+  }
+}
